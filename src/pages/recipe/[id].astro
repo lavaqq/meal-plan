@@ -1,0 +1,16 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import RecipeDetail from '@/components/RecipeDetail';
+import { recipes } from '@/lib/data';
+
+export function getStaticPaths() {
+  return recipes.map(r => ({ params: { id: r.id } }));
+}
+
+const { id } = Astro.params;
+const recipe = recipes.find(r => r.id === id)!;
+---
+
+<Layout title={recipe.name}>
+  <RecipeDetail recipe={recipe} client:load />
+</Layout>

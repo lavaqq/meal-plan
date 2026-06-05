@@ -1,0 +1,21 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import RecipeGrid from '@/components/RecipeGrid';
+import { recipes } from '@/lib/data';
+---
+
+<Layout title="Recipes">
+  <div class="mx-auto max-w-6xl px-6 py-10">
+    <div class="mb-10">
+      <p class="text-xs font-medium uppercase tracking-widest text-muted-foreground mb-2">
+        Weekly Meal Prep · {recipes.length} Recipes · 7 Portions Each
+      </p>
+      <h1 class="text-4xl font-bold tracking-tight mb-3">High-Protein Rice Bowls</h1>
+      <p class="text-muted-foreground max-w-xl leading-relaxed">
+        Bold, freezer-friendly recipes from 623 to 747 kcal per serving. Click any recipe to explore ingredients and steps.
+      </p>
+    </div>
+
+    <RecipeGrid recipes={recipes} client:load />
+  </div>
+</Layout>

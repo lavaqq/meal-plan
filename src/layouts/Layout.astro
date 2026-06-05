@@ -1,0 +1,50 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+}
+const { title = 'Meal Prep' } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title} — High-Protein Rice Bowls</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body class="min-h-screen bg-background text-foreground antialiased">
+    <header class="sticky top-0 z-50 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+      <nav class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+        <a href="/" class="flex items-center gap-2 font-semibold text-lg tracking-tight hover:opacity-80 transition-opacity">
+          <span class="text-2xl">🍚</span>
+          <span>Meal Prep</span>
+        </a>
+        <div class="flex items-center gap-1">
+          <a
+            href="/"
+            class="rounded-md px-4 py-2 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground"
+          >
+            Recipes
+          </a>
+          <a
+            href="/grocery"
+            class="rounded-md px-4 py-2 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground"
+          >
+            Grocery List
+          </a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="mt-16 border-t py-8 text-center text-sm text-muted-foreground">
+      <p>12 Recipes · 7 Portions Each · ~690 kcal avg per serving</p>
+    </footer>
+  </body>
+</html>

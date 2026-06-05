@@ -1,0 +1,9 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import GroceryListBuilder from '@/components/GroceryListBuilder';
+import { recipes } from '@/lib/data';
+---
+
+<Layout title="Grocery List">
+  <GroceryListBuilder recipes={recipes} client:load />
+</Layout>
